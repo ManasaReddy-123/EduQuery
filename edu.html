@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduQuery - Smart Classroom Doubt Box</title>
+
+<style>
+body{margin:0;font-family:Segoe UI;background:#f2f4f8;}
+.hidden{display:none;}
+input,select,textarea{
+width:100%;padding:8px;margin:6px 0;border-radius:8px;border:1px solid #ccc;
+}
+button{
+padding:8px 12px;background:#4a6cf7;color:white;border:none;border-radius:8px;cursor:pointer;
+}
+button:hover{background:#2f54eb;}
+.card{
+background:white;padding:15px;border-radius:12px;margin-bottom:15px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+.bottom-nav{
+position:fixed;bottom:0;width:100%;background:white;
+display:flex;justify-content:space-around;padding:8px 0;
+box-shadow:0 -2px 10px rgba(0,0,0,0.1);
+}
+.icon{text-align:center;font-size:14px;cursor:pointer;}
+.icon span{display:block;font-size:20px;}
+.section{display:none;padding:15px;padding-bottom:80px;}
+.section.active{display:block;}
+.center{
+display:flex;justify-content:center;align-items:center;height:100vh;
+}
+.login-card{
+background:white;padding:25px;border-radius:15px;width:300px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+.badge{
+padding:4px 8px;border-radius:10px;color:white;font-size:12px;
+}
+.green{background:green;}
+.orange{background:orange;}
+.red{background:red;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="center">
+<div class="login-card">
+<h2 align="center">EduQuery Login</h2>
+<select id="role">
+<option value="student">Student</option>
+<option value="teacher">Teacher</option>
+<option value="hod">HOD</option>
+</select>
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+</div>
+
+<!-- STUDENT DASHBOARD -->
+<div id="studentApp" class="hidden">
+
+<div id="s1" class="section active">
+<h3>Student Profile</h3>
+<div class="card">
+<img src="https://via.placeholder.com/80" style="border-radius:50%">
+<p><b>Name:</b> Manasa Reddy</p>
+<p><b>Mobile:</b> 9876543210</p>
+<p><b>Course:</b> B.Tech CSE</p>
+<p><b>Section:</b> A</p>
+<p><b>CGPA:</b> 8.5</p>
+<p><b>Overall Attendance:</b> 88%</p>
+<p><b>Mentor:</b> Dr. Rao</p>
+</div>
+</div>
+
+<div id="s2" class="section">
+<h3>Post Doubt</h3>
+<div class="card">
+<input placeholder="Teacher Email">
+<textarea placeholder="Type your doubt"></textarea>
+<button>Send Doubt</button>
+</div>
+<h3>Study Materials</h3>
+<div class="card">
+<a href="#">OS Notes</a><br>
+<a href="#">DBMS PPT</a>
+</div>
+</div>
+
+<div id="s3" class="section">
+<h3>Timetable</h3>
+<div class="card">
+<p>Mon: OS - 10AM</p>
+<p>Tue: DBMS - 11AM</p>
+<p>Wed: CN - 9AM</p>
+</div>
+<h3>Teacher Free Hours</h3>
+<div class="card">
+<p>Dr. Rao: 2PM - 4PM</p>
+</div>
+<h3>Upcoming Exams</h3>
+<div class="card">
+<p>OS Mid - 20 March</p>
+</div>
+</div>
+
+<div id="s4" class="section">
+<h3>Upload Assignment</h3>
+<div class="card">
+<input type="file">
+<button>Submit</button>
+</div>
+<h3>Plagiarism Checker</h3>
+<div class="card">
+<textarea id="plag"></textarea>
+<button onclick="plagCheck()">Check</button>
+<p id="plagResult"></p>
+</div>
+</div>
+
+<div id="s5" class="section">
+<h3>Attendance Permission</h3>
+<div class="card">
+<input placeholder="Event Name">
+<input type="date">
+<textarea placeholder="Reason"></textarea>
+<input type="file">
+<button onclick="alert('Request sent to Class Teacher, Subject Teachers & HOD')">
+Submit
+</button>
+</div>
+<h3>Status</h3>
+<div class="card">
+Workshop - <span class="badge green">Approved</span><br>
+Hackathon - <span class="badge orange">Pending</span>
+</div>
+</div>
+
+<div class="bottom-nav">
+<div class="icon" onclick="showStudent('s1')"><span>👤</span>Profile</div>
+<div class="icon" onclick="showStudent('s2')"><span>❓</span>Doubts</div>
+<div class="icon" onclick="showStudent('s3')"><span>📅</span>Calendar</div>
+<div class="icon" onclick="showStudent('s4')"><span>📄</span>Assignments</div>
+<div class="icon" onclick="showStudent('s5')"><span>📝</span>Attendance</div>
+</div>
+</div>
+
+<!-- TEACHER DASHBOARD -->
+<div id="teacherApp" class="hidden">
+
+<div id="t1" class="section active">
+<h3>Teacher Profile</h3>
+<div class="card">
+<img src="https://via.placeholder.com/80" style="border-radius:50%">
+<p><b>Name:</b> Dr. Rao</p>
+<p><b>Department:</b> CSE</p>
+<p><b>Email:</b> rao@college.com</p>
+<p><b>Phone:</b> 9999999999</p>
+<p><b>Subjects:</b> OS, CN</p>
+</div>
+</div>
+
+<div id="t2" class="section">
+<h3>Doubts Received</h3>
+<div class="card">
+<p>Explain Deadlock?</p>
+<textarea placeholder="Reply here"></textarea>
+<input type="file">
+<button>Send Answer</button>
+</div>
+</div>
+
+<div id="t3" class="section">
+<h3>Class Timetable</h3>
+<div class="card">
+<p>Mon 10AM - OS</p>
+<p>Tue 11AM - CN</p>
+</div>
+<h3>Free Time</h3>
+<div class="card">
+<p>2PM - 4PM (Check Doubts)</p>
+</div>
+</div>
+
+<div id="t4" class="section">
+<h3>Student Assignments</h3>
+<div class="card">
+Manasa - 15% Plagiarism  
+<input placeholder="Enter Marks">
+<button>Submit Marks</button>
+</div>
+</div>
+
+<div id="t5" class="section">
+<h3>Attendance Letters Approved by HOD</h3>
+<div class="card">
+Roll No 21CSE001 - <span class="badge green">Attendance Eligible</span>
+</div>
+</div>
+
+<div class="bottom-nav">
+<div class="icon" onclick="showTeacher('t1')"><span>👤</span>Profile</div>
+<div class="icon" onclick="showTeacher('t2')"><span>❓</span>Doubts</div>
+<div class="icon" onclick="showTeacher('t3')"><span>📅</span>Timetable</div>
+<div class="icon" onclick="showTeacher('t4')"><span>📄</span>Assignments</div>
+<div class="icon" onclick="showTeacher('t5')"><span>📝</span>Letters</div>
+</div>
+</div>
+
+<!-- HOD DASHBOARD -->
+<div id="hodApp" class="hidden">
+
+<div id="h1" class="section active">
+<h3>HOD Profile</h3>
+<div class="card">
+<p><b>Name:</b> Prof. Lakshmi</p>
+<p><b>Department:</b> CSE</p>
+</div>
+</div>
+
+<div id="h2" class="section">
+<h3>Current Events</h3>
+<div class="card">
+Tech Fest - 18 March
+</div>
+</div>
+
+<div id="h3" class="section">
+<h3>Attendance Letters</h3>
+<div class="card">
+Manasa - Workshop  
+<button>Approve</button>
+<button style="background:red;">Reject</button>
+</div>
+</div>
+
+<div class="bottom-nav">
+<div class="icon" onclick="showHod('h1')"><span>👤</span>Profile</div>
+<div class="icon" onclick="showHod('h2')"><span>📢</span>Events</div>
+<div class="icon" onclick="showHod('h3')"><span>📝</span>Letters</div>
+</div>
+</div>
+
+<script>
+function login(){
+let role=document.getElementById("role").value;
+document.getElementById("loginPage").style.display="none";
+if(role=="student") document.getElementById("studentApp").style.display="block";
+if(role=="teacher") document.getElementById("teacherApp").style.display="block";
+if(role=="hod") document.getElementById("hodApp").style.display="block";
+}
+
+function showStudent(id){
+document.querySelectorAll("#studentApp .section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+function showTeacher(id){
+document.querySelectorAll("#teacherApp .section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+function showHod(id){
+document.querySelectorAll("#hodApp .section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+function plagCheck(){
+let percent=Math.floor(Math.random()*40);
+document.getElementById("plagResult").innerHTML="Plagiarism: "+percent+"%";
+}
+</script>
+
+</body>
+</html>
